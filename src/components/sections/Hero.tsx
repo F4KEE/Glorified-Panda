@@ -29,12 +29,12 @@ export function Hero({ skyforgeAvailable }: { skyforgeAvailable: boolean }) {
       </motion.div>
 
       <motion.div aria-hidden style={{ y: blobY }} className="absolute inset-0 -z-10">
-        <div className="absolute top-[8%] -left-[10%] h-[34rem] w-[34rem] animate-float rounded-full bg-violet/30 blur-[120px]" />
+        <div className="absolute top-[8%] -left-[10%] h-[34rem] w-[34rem] bg-[radial-gradient(closest-side,rgb(124_58_237/0.45),transparent)]" />
         <div
-          className="absolute top-[30%] -right-[8%] h-[30rem] w-[30rem] animate-float rounded-full bg-electric/25 blur-[120px]"
+          className="absolute top-[30%] -right-[8%] h-[30rem] w-[30rem] bg-[radial-gradient(closest-side,rgb(59_130_246/0.38),transparent)]"
           style={{ animationDelay: "-3s" }}
         />
-        <div className="absolute bottom-[18%] left-[38%] h-64 w-64 animate-pulse-glow rounded-full bg-cyan/15 blur-[100px]" />
+        <div className="absolute bottom-[18%] left-[38%] h-64 w-64 animate-pulse-glow bg-[radial-gradient(closest-side,rgb(34_211_238/0.22),transparent)]" />
         {/* Light beams */}
         <div className="absolute -top-1/3 left-[18%] h-[140%] w-px rotate-[18deg] bg-gradient-to-b from-transparent via-neon/40 to-transparent" />
         <div className="absolute -top-1/3 right-[22%] h-[140%] w-px -rotate-[14deg] bg-gradient-to-b from-transparent via-cyan/30 to-transparent" />
@@ -43,7 +43,6 @@ export function Hero({ skyforgeAvailable }: { skyforgeAvailable: boolean }) {
       <div aria-hidden className="absolute inset-0 -z-10">
         <ParticleField />
       </div>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-noise opacity-[0.035] mix-blend-overlay" />
 
       {/* ── Content ── */}
       <motion.div style={{ y: contentY, opacity: contentOpacity }} className="container-x relative py-20">
@@ -55,7 +54,7 @@ export function Hero({ skyforgeAvailable }: { skyforgeAvailable: boolean }) {
         <h1 id="hero-heading" className="mt-7 font-display leading-[0.92] font-bold tracking-tight text-white uppercase">
           <span className="hero-in block text-[clamp(2.9rem,9vw,8.2rem)]" style={d(120)}>
             We build <span className="glow-text">worlds.</span>
-          </span>
+          </span>{" "}
           <span className="hero-in block text-[clamp(2.9rem,9vw,8.2rem)] text-white/90" style={d(260)}>
             You play them.
           </span>

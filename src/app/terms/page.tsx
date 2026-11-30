@@ -5,7 +5,7 @@ import { LegalPage } from "@/components/sections/LegalPage";
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms of Use",
-  description: "Terms of use for the Glorified Panda website and Skyforge downloads.",
+  description: "Terms of Use for the Glorified Panda website and official Skyforge downloads: content ownership, game licence, acceptable use and liability.",
   path: "/terms",
 });
 

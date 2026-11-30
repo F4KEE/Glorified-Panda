@@ -8,7 +8,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact",
+  title: "Contact Glorified Panda – Players, Press and Business",
+  absoluteTitle: true,
   description: "Contact Glorified Panda, the independent game studio behind Skyforge — player questions, press enquiries and business opportunities.",
   path: "/contact",
 });

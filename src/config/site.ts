@@ -36,11 +36,13 @@ const socialCandidates: Array<Omit<SocialLink, "url"> & { url: string | null }> 
 
 export const site = {
   name: "Glorified Panda",
+  /** How the studio is introduced everywhere: name — what it is. */
+  descriptor: "Independent Game Studio",
   url: resolveSiteUrl(),
   tagline: "We build worlds. You play them.",
   shortDescription: "Independent game development. Unforgettable experiences.",
   description:
-    "Glorified Panda is an independent game development studio creating immersive PC games. Discover Skyforge, our realistic 3D airline management game for Windows.",
+    "Glorified Panda is an independent game studio creating immersive PC games. Discover Skyforge, our airline management and global aviation simulator for Windows.",
   locale: "en_US",
   /** Shown only when configured. Never invent an address. */
   contactEmail: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL),

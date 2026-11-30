@@ -9,7 +9,7 @@ export function StudioSection({ id, headingAs: H = "h2", showCta = true }: Props
   return (
     <section id={id} aria-labelledby="studio-heading" className="relative overflow-hidden py-24 sm:py-32">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-neon/60 to-transparent" />
-      <div aria-hidden className="pointer-events-none absolute -top-32 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-violet/10 blur-[150px]" />
+      <div aria-hidden className="pointer-events-none absolute -top-32 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(124_58_237/0.15),transparent)]" />
 
       <div className="container-x relative grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">

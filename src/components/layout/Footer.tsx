@@ -8,9 +8,9 @@ const columns = [
   {
     title: "Games",
     links: [
-      { label: "Skyforge", href: "/games/skyforge" },
+      { label: "Skyforge – Airline Simulator", href: "/games/skyforge" },
       { label: isSkyforgeAvailable ? "Download Skyforge" : "Skyforge release", href: "/games/skyforge#download" },
-      { label: "All games", href: "/games" },
+      { label: "Glorified Panda Games", href: "/games" },
     ],
   },
   {
@@ -34,7 +34,7 @@ export function Footer() {
   return (
     <footer className="relative mt-auto overflow-hidden border-t border-white/[0.07] bg-ink">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-neon/80 to-transparent" />
-      <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-violet/10 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(124_58_237/0.15),transparent)]" />
 
       <div className="container-x relative grid gap-12 py-16 lg:grid-cols-[1.3fr_2fr] lg:py-20">
         <div>
@@ -42,9 +42,13 @@ export function Footer() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={site.logo.full} alt="Glorified Panda logo" width={640} height={529} loading="lazy" className="h-28 w-auto" />
           </Link>
-          <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted">
-            Glorified Panda is an independent game development studio. We build immersive worlds for PC — starting with Skyforge, our realistic 3D airline
-            management game.
+          <p className="mt-6 font-display text-xs font-bold tracking-[0.25em] text-white uppercase">Glorified Panda — Independent Game Studio</p>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+            We build immersive worlds for PC — starting with{" "}
+            <Link href="/games/skyforge" className="text-white underline decoration-neon/50 underline-offset-4 hover:text-cyan">
+              Skyforge
+            </Link>
+            , an airline management and global aviation simulator by Glorified Panda.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -98,7 +102,7 @@ export function Footer() {
 
       <div className="border-t border-white/[0.06]">
         <div className="container-x flex flex-col gap-3 py-6 text-xs text-dim sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} Glorified Panda. All rights reserved. Skyforge is a game by Glorified Panda.</p>
+          <p>© {year} Glorified Panda. All rights reserved. Skyforge is developed and published by Glorified Panda.</p>
           <p className="font-display tracking-[0.25em] uppercase">We build worlds. You play them.</p>
         </div>
       </div>

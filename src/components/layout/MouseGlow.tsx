@@ -54,7 +54,7 @@ export function MouseGlow() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 z-[1] h-[600px] w-[600px] rounded-full opacity-0 mix-blend-screen transition-opacity duration-700 will-change-transform"
+      className="pointer-events-none fixed top-0 left-0 z-[1] h-[600px] w-[600px] rounded-full opacity-0 transition-opacity duration-700 will-change-transform"
       style={{
         background: "radial-gradient(circle, rgb(139 92 246 / 0.13) 0%, rgb(59 130 246 / 0.06) 35%, transparent 65%)",
       }}

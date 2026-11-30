@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/config/site";
-import { isSkyforgeAvailable, release, skyforge } from "@/config/skyforge";
+import { isSkyforgeAvailable, release, screenshotSrc, skyforge } from "@/config/skyforge";
 
 export function absoluteUrl(path = "/"): string {
   if (/^https?:\/\//.test(path)) return path;
@@ -38,6 +38,7 @@ export function pageMetadata({ title, description, path, image, imageAlt, absolu
     },
     twitter: {
       card: "summary_large_image",
+      ...(xHandle() ? { site: xHandle()! } : {}),
       title: fullTitle,
       description,
       images: [{ url: absoluteUrl(img), alt: imageAlt ?? fullTitle }],
@@ -45,7 +46,15 @@ export function pageMetadata({ title, description, path, image, imageAlt, absolu
   };
 }
 
+/** @handle of the configured X account, if any (for twitter:site). */
+export function xHandle(): string | null {
+  const x = site.socials.find((s) => s.key === "x")?.url;
+  const m = x?.match(/(?:x|twitter)\.com\/@?([A-Za-z0-9_]{1,15})/);
+  return m ? `@${m[1]}` : null;
+}
+
 const ORG_ID = () => absoluteUrl("/#organization");
+const GAME_ID = () => absoluteUrl(`${skyforge.path}#game`);
 const WEBSITE_ID = () => absoluteUrl("/#website");
 
 export function organizationSchema() {
@@ -53,6 +62,8 @@ export function organizationSchema() {
     "@type": "Organization",
     "@id": ORG_ID(),
     name: site.name,
+    alternateName: "Glorified Panda Games",
+    slogan: "We build worlds. You play them.",
     url: absoluteUrl("/"),
     logo: {
       "@type": "ImageObject",
@@ -61,6 +72,7 @@ export function organizationSchema() {
       height: 512,
     },
     description: site.description,
+    knowsAbout: ["Video game development", "PC games", "Simulation games"],
     ...(site.contactEmail ? { email: site.contactEmail } : {}),
     ...(site.socials.length ? { sameAs: site.socials.map((s) => s.url) } : {}),
   };
@@ -71,6 +83,7 @@ export function websiteSchema() {
     "@type": "WebSite",
     "@id": WEBSITE_ID(),
     name: site.name,
+    alternateName: ["Glorified Panda Games", "Glorified Panda — Independent Game Studio"],
     url: absoluteUrl("/"),
     description: site.description,
     inLanguage: "en",
@@ -82,13 +95,18 @@ export function websiteSchema() {
 export function skyforgeSchema() {
   return {
     "@type": "VideoGame",
-    "@id": absoluteUrl(`${skyforge.path}#game`),
+    "@id": GAME_ID(),
     name: skyforge.name,
     alternateName: "Skyforge by Glorified Panda",
     url: absoluteUrl(skyforge.path),
-    description: skyforge.shortDescription,
+    description: `${skyforge.descriptor}. ${skyforge.shortDescription}`,
     image: [absoluteUrl(skyforge.keyArt.fallback), absoluteUrl(skyforge.logo.png)],
-    genre: ["Simulation", "Business simulation", "Management"],
+    screenshot: skyforge.screenshots.map((s) => ({
+      "@type": "ImageObject",
+      url: absoluteUrl(screenshotSrc(s.id, 1600)),
+      caption: s.caption,
+    })),
+    genre: ["Simulation", "Business simulation", "Management", "Airline management"],
     gamePlatform: "PC",
     operatingSystem: "Windows 10, Windows 11",
     applicationCategory: "GameApplication",
@@ -112,6 +130,35 @@ export function breadcrumbSchema(items: Array<{ name: string; path: string }>) {
       name: item.name,
       item: absoluteUrl(item.path),
     })),
+  };
+}
+
+/** /studio: an About page whose subject is the studio itself. */
+export function aboutPageSchema() {
+  return {
+    "@type": "AboutPage",
+    "@id": absoluteUrl("/studio#page"),
+    url: absoluteUrl("/studio"),
+    name: "About Glorified Panda",
+    isPartOf: { "@id": WEBSITE_ID() },
+    mainEntity: { "@id": ORG_ID() },
+    about: { "@id": ORG_ID() },
+  };
+}
+
+/** /games: the studio's game catalogue. */
+export function gamesCollectionSchema() {
+  return {
+    "@type": "CollectionPage",
+    "@id": absoluteUrl("/games#page"),
+    url: absoluteUrl("/games"),
+    name: "Glorified Panda Games",
+    isPartOf: { "@id": WEBSITE_ID() },
+    about: { "@id": ORG_ID() },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: [{ "@type": "ListItem", position: 1, item: { "@id": GAME_ID() }, url: absoluteUrl(skyforge.path), name: skyforge.name }],
+    },
   };
 }
 

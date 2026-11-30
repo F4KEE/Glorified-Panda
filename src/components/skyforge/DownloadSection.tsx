@@ -2,6 +2,7 @@ import { CheckCircle2, Info } from "lucide-react";
 import { changelog, installNotes, installSteps, isSkyforgeAvailable, release, systemRequirements } from "@/config/skyforge";
 import { formatDate } from "@/lib/format";
 import { DownloadButton } from "@/components/ui/DownloadButton";
+import { LatestRelease } from "@/components/skyforge/LatestRelease";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -31,7 +32,7 @@ export function DownloadSection() {
   return (
     <section id="download" aria-labelledby="download-heading" className="relative overflow-hidden py-24 sm:py-32">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-neon/70 to-transparent" />
-      <div aria-hidden className="pointer-events-none absolute -top-40 right-0 h-[36rem] w-[36rem] rounded-full bg-violet/12 blur-[140px]" />
+      <div aria-hidden className="pointer-events-none absolute -top-40 right-0 h-[36rem] w-[36rem] bg-[radial-gradient(closest-side,rgb(124_58_237/0.18),transparent)]" />
 
       <div className="container-x relative">
         <SectionHeading
@@ -69,6 +70,7 @@ export function DownloadSection() {
                 </div>
               </div>
               <DownloadButton detailed className="w-full justify-start" />
+              <LatestRelease />
               {isSkyforgeAvailable && release.sha256 && (
                 <p className="text-xs break-all text-dim">
                   SHA-256: <code className="text-muted">{release.sha256}</code>

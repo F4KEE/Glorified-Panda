@@ -15,7 +15,7 @@ export function IntroLoader() {
 
   useEffect(() => {
     const skipped = document.documentElement.classList.contains("intro-skip");
-    const t = window.setTimeout(() => setDone(true), skipped ? 0 : 3400);
+    const t = window.setTimeout(() => setDone(true), skipped ? 0 : 2300);
     return () => window.clearTimeout(t);
   }, []);
 
@@ -29,7 +29,7 @@ export function IntroLoader() {
         <img className="intro__mark" src="/images/brand/glorified-panda-mark.webp" alt="" width={320} height={219} decoding="async" />
         <div className="intro__word">
           {WORD.split("").map((ch, i) => (
-            <span key={i} style={{ animationDelay: `${520 + i * 45}ms` }}>
+            <span key={i} style={{ animationDelay: `${300 + i * 30}ms` }}>
               {ch === " " ? " " : ch}
             </span>
           ))}

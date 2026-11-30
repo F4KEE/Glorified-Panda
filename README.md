@@ -95,6 +95,19 @@ Indexing usually takes days to weeks. SEO cannot guarantee rankings. The site is
 
 **Analytics:** set `NEXT_PUBLIC_GA_MEASUREMENT_ID` to turn on Google Analytics 4. In regions that require consent (the EU and UK), add a cookie-consent banner before enabling it. The Privacy Policy updates itself to mention analytics when it is on.
 
+## SEO status
+
+| Item | Status |
+|---|---|
+| Unique titles and descriptions, one H1 per page, logical H2/H3 | Done: automated audit passes |
+| Alt text, Open Graph, X cards, canonical URLs | Done |
+| JSON-LD: Organization, WebSite, VideoGame (with screenshots), AboutPage, CollectionPage, BreadcrumbList | Done |
+| `sitemap.xml` and `robots.txt` | Done: `https://YOUR-DOMAIN/sitemap.xml` and `https://YOUR-DOMAIN/robots.txt` |
+| Favicon (transparent PNG), web manifest, site name in WebSite schema | Done |
+| Brand relationship | "Glorified Panda — Independent Game Studio" (`/studio`) and "Skyforge — an airline management and global aviation simulator by Glorified Panda" (`/games/skyforge`) |
+| Lighthouse (local) | SEO 100 · Accessibility 100 · Best Practices 96–100 · desktop LCP ≈ 1 s, CLS 0 |
+| Google Search Console | **Not set up yet.** It needs the site deployed on your domain and your Google account. Follow the steps below |
+
 ## SEO features
 
 - A dedicated Skyforge page with the title *Skyforge – Official PC Game | Glorified Panda* and the requested meta description

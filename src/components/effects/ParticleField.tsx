@@ -31,6 +31,9 @@ export function ParticleField({ className = "", density = 1 }: { className?: str
     let ty = 0;
     let raf = 0;
     let visible = true;
+    // Start only after the page has loaded, so the animation never competes with loading.
+    let ready = false;
+    let readyTimer = 0;
 
     const seed = () => {
       const count = Math.round(Math.min(140, Math.max(40, (w * h) / 11000)) * density);
@@ -116,7 +119,7 @@ export function ParticleField({ className = "", density = 1 }: { className?: str
       raf = requestAnimationFrame(loop);
     };
     const start = () => {
-      if (reduced || raf || !visible || document.hidden) return;
+      if (!ready || reduced || raf || !visible || document.hidden) return;
       raf = requestAnimationFrame(loop);
     };
     const stop = () => {
@@ -141,10 +144,19 @@ export function ParticleField({ className = "", density = 1 }: { className?: str
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
     resize();
-    start();
+    const begin = () => {
+      readyTimer = window.setTimeout(() => {
+        ready = true;
+        start();
+      }, 900);
+    };
+    if (document.readyState === "complete") begin();
+    else window.addEventListener("load", begin, { once: true });
 
     return () => {
       stop();
+      window.clearTimeout(readyTimer);
+      window.removeEventListener("load", begin);
       ro.disconnect();
       io.disconnect();
       window.removeEventListener("pointermove", onMove);

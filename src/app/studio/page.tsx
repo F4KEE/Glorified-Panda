@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { practices } from "@/config/studio";
-import { breadcrumbSchema, graph, pageMetadata } from "@/lib/seo";
+import { aboutPageSchema, breadcrumbSchema, graph, pageMetadata } from "@/lib/seo";
+import { skyforge } from "@/config/skyforge";
+import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { StudioSection } from "@/components/sections/StudioSection";
@@ -9,9 +11,10 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Studio",
+  title: "About Glorified Panda – Independent Game Studio",
+  absoluteTitle: true,
   description:
-    "Meet Glorified Panda, an independent game development studio creating immersive PC games. Our vision, our development philosophy and how we built Skyforge.",
+    "Glorified Panda is an independent game studio creating immersive PC games, including Skyforge. Our vision, development philosophy and how we build games.",
   path: "/studio",
 });
 
@@ -23,17 +26,54 @@ const crumbs = [
 export default function StudioPage() {
   return (
     <>
-      <JsonLd data={graph(breadcrumbSchema(crumbs))} />
+      <JsonLd data={graph(aboutPageSchema(), breadcrumbSchema(crumbs))} />
       <PageHero
         crumbs={crumbs}
-        eyebrow="About Glorified Panda"
+        eyebrow="Independent game studio"
         title={
           <>
-            An independent <span className="glow-text">gaming studio</span>
+            About <span className="glow-text">Glorified Panda</span>
           </>
         }
-        intro="Glorified Panda is an independent game development company focused on creating immersive gaming experiences for PC players."
+        intro="Glorified Panda is an independent game studio focused on creating immersive gaming experiences for PC players — the team behind Skyforge."
       />
+
+      <section aria-labelledby="facts-heading" className="relative pt-16 sm:pt-20">
+        <div className="container-x">
+          <Reveal>
+            <div className="neon-panel chamfer grid gap-8 p-7 sm:p-10 lg:grid-cols-[1fr_2fr] lg:items-center">
+              <div>
+                <h2 id="facts-heading" className="font-display text-2xl font-bold tracking-wide text-white uppercase">
+                  Studio at a glance
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted">Glorified Panda — Independent Game Studio.</p>
+              </div>
+              <dl className="grid gap-px overflow-hidden bg-white/[0.06] sm:grid-cols-2">
+                {[
+                  { label: "Studio", value: "Glorified Panda" },
+                  { label: "Type", value: "Independent game studio" },
+                  { label: "Focus", value: "Immersive PC games" },
+                  { label: "Engine", value: "Godot Engine" },
+                ].map((f) => (
+                  <div key={f.label} className="bg-ink/95 p-5">
+                    <dt className="font-display text-[0.62rem] tracking-[0.3em] text-dim uppercase">{f.label}</dt>
+                    <dd className="mt-2 font-display text-base font-semibold text-white">{f.value}</dd>
+                  </div>
+                ))}
+                <div className="bg-ink/95 p-5 sm:col-span-2">
+                  <dt className="font-display text-[0.62rem] tracking-[0.3em] text-dim uppercase">Games</dt>
+                  <dd className="mt-2 text-base text-white">
+                    <Link href={skyforge.path} className="font-display font-semibold underline decoration-neon/60 underline-offset-4 hover:text-cyan">
+                      Skyforge
+                    </Link>{" "}
+                    <span className="text-muted">— {skyforge.descriptor.replace(/^An/, "an")}</span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       <StudioSection showCta={false} />
 

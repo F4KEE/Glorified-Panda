@@ -14,8 +14,8 @@ export function FeaturedSkyforge() {
   return (
     <section id="skyforge" aria-labelledby="skyforge-heading" className="relative overflow-hidden py-24 sm:py-32">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric/60 to-transparent" />
-      <div aria-hidden className="pointer-events-none absolute top-1/4 -right-40 h-[40rem] w-[40rem] rounded-full bg-electric/10 blur-[140px]" />
-      <div aria-hidden className="pointer-events-none absolute bottom-0 -left-40 h-[30rem] w-[30rem] rounded-full bg-violet/12 blur-[140px]" />
+      <div aria-hidden className="pointer-events-none absolute top-1/4 -right-40 h-[40rem] w-[40rem] bg-[radial-gradient(closest-side,rgb(59_130_246/0.15),transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute bottom-0 -left-40 h-[30rem] w-[30rem] bg-[radial-gradient(closest-side,rgb(124_58_237/0.18),transparent)]" />
 
       <div className="container-x relative">
         <Reveal>
@@ -59,7 +59,7 @@ export function FeaturedSkyforge() {
                 <span className="text-chrome drop-shadow-[0_0_30px_rgb(96_165_250/0.35)]">Skyforge</span>
               </h2>
               <p className="mt-3 font-display text-sm tracking-[0.3em] text-muted uppercase">
-                A PC game by <span className="text-white">Glorified Panda</span>
+                An airline simulator by <span className="text-white">Glorified Panda</span>
               </p>
             </Reveal>
 

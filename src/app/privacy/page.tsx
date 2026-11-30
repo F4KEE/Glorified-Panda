@@ -6,7 +6,7 @@ import { LegalPage } from "@/components/sections/LegalPage";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "How the Glorified Panda website handles your data.",
+  description: "Privacy Policy for the Glorified Panda website: what data is collected, how it is used, analytics, and your rights as a visitor or Skyforge player.",
   path: "/privacy",
 });
 

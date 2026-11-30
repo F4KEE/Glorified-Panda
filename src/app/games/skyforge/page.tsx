@@ -80,8 +80,9 @@ export default function SkyforgePage() {
             <span className="block font-display text-[clamp(2.9rem,13vw,10rem)] leading-[0.9] font-bold tracking-[0.1em] uppercase">
               <span className="text-chrome drop-shadow-[0_0_40px_rgb(96_165_250/0.45)]">Skyforge</span>
             </span>
-            <span className="mt-4 block font-display text-base font-semibold tracking-[0.3em] text-white/85 uppercase sm:text-lg">
-              The official PC game by <span className="text-gradient">Glorified Panda</span>
+            <span className="sr-only"> — </span>
+            <span className="mt-4 block max-w-3xl font-display text-base leading-snug font-semibold tracking-[0.22em] text-white/85 uppercase sm:text-lg">
+              An airline management &amp; global aviation simulator by <span className="text-gradient">Glorified Panda</span>
             </span>
           </h1>
           <p className="hero-in mt-6 max-w-xl text-lg leading-relaxed text-muted" style={heroDelay(260)}>
@@ -185,7 +186,7 @@ export default function SkyforgePage() {
       <section aria-labelledby="progression-heading" className="relative overflow-hidden py-24 sm:py-32">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
           <Reveal from="left" className="relative order-2 lg:order-1">
-            <div aria-hidden className="absolute -inset-6 rounded-full bg-violet/15 blur-[80px]" />
+            <div aria-hidden className="absolute -inset-6 bg-[radial-gradient(closest-side,rgb(124_58_237/0.22),transparent)]" />
             <figure className="relative">
               <div className="neon-panel hud-corners chamfer overflow-hidden">
                 {/* Pre-optimised responsive WebP (scripts/prepare-images.mjs) */}

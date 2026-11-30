@@ -9,6 +9,14 @@
  * HTTPS link of the published Windows build. Until it is set, every download button on
  * the site shows a clear "Coming Soon" state instead of a link.
  * You can also edit the `release` defaults below instead of using environment variables.
+ *
+ * ── LAUNCHER (default) ───────────────────────────────────────────────────────────────
+ * Without NEXT_PUBLIC_SKYFORGE_DOWNLOAD_URL, every download button points at the Skyforge
+ * Launcher of the newest GitHub release of the public releases repository (GitHub's permanent
+ * "latest" link), so a new game version never needs a website change. The launcher installs
+ * and updates the game. The latest version and its notes are read live from the GitHub API
+ * (components/skyforge/LatestRelease.tsx). NEXT_PUBLIC_SKYFORGE_RELEASES_REPO overrides the
+ * repository ("owner/name").
  */
 
 const env = (value: string | undefined): string | null => {
@@ -16,7 +24,12 @@ const env = (value: string | undefined): string | null => {
   return v ? v : null;
 };
 
-const downloadUrl = env(process.env.NEXT_PUBLIC_SKYFORGE_DOWNLOAD_URL);
+/** The public GitHub repository holding Skyforge releases (launcher, game, manifest). */
+export const releasesRepo = env(process.env.NEXT_PUBLIC_SKYFORGE_RELEASES_REPO) ?? "F4KEE/skyforge-releases";
+/** Always the launcher of the newest release. */
+export const launcherUrl = `https://github.com/${releasesRepo}/releases/latest/download/SkyforgeLauncher.zip`;
+
+const downloadUrl = env(process.env.NEXT_PUBLIC_SKYFORGE_DOWNLOAD_URL) ?? launcherUrl;
 
 export const release = {
   /** Direct link to the installer/archive. Must be https:// to be treated as published. */
@@ -24,7 +37,7 @@ export const release = {
   /** Version of the published build, e.g. "1.0.0". null = not announced. */
   version: env(process.env.NEXT_PUBLIC_SKYFORGE_VERSION) ?? null,
   /** Human readable download size, e.g. "420 MB". null = not announced. */
-  downloadSize: env(process.env.NEXT_PUBLIC_SKYFORGE_DOWNLOAD_SIZE) ?? null,
+  downloadSize: env(process.env.NEXT_PUBLIC_SKYFORGE_DOWNLOAD_SIZE) ?? "Launcher under 1 MB · game about 110 MB",
   /** ISO date (YYYY-MM-DD) of the public release. null = not announced. */
   releaseDate: env(process.env.NEXT_PUBLIC_SKYFORGE_RELEASE_DATE) ?? null,
   /** Optional SHA-256 checksum of the download, shown so players can verify the file. */
@@ -51,10 +64,12 @@ export const skyforge = {
     ogImage: "/og/skyforge.jpg",
   },
   tagline: "Forge an airline. Rule the skies.",
+  /** How Skyforge is introduced everywhere, tying the game to the studio. */
+  descriptor: "An airline management and global aviation simulator by Glorified Panda",
   shortDescription:
-    "A realistic 3D airline management game for Windows PC. Found your airline, open routes between thousands of real airports and grow from a domestic startup into a global aviation empire.",
+    "A realistic 3D airline management and global aviation simulator for Windows PC. Found your airline, open routes between thousands of real airports and grow from a domestic startup into a global aviation empire.",
   longDescription: [
-    "Skyforge is a realistic 3D airline management game for Windows PC, developed and published by Glorified Panda. You found your own airline, choose a home base, buy and lease real aircraft types, open routes, set fares and schedules, and watch every flight take off, cross a living 3D globe and land on time — or not.",
+    "Skyforge is a realistic 3D airline management and global aviation simulator for Windows PC, developed and published by Glorified Panda. You found your own airline, choose a home base, buy and lease real aircraft types, open routes, set fares and schedules, and watch every flight take off, cross a living 3D globe and land on time — or not.",
     "Behind the globe runs a deep simulation: passengers choose between airlines by fare, frequency and reputation; crews have duty limits; aircraft age and need maintenance checks; delays ripple through tight schedules. Rival airlines play by exactly the same rules, so every route you open is a real fight for market share.",
     "Start as a small domestic carrier and climb 25 levels to become a global aviation empire, with hubs, connecting flights, cargo, alliances, codeshares, loyalty programmes, your own terminals, the stock market and subsidiary airlines.",
   ],
@@ -223,25 +238,26 @@ export const systemRequirements = {
 
 export const installSteps = [
   {
-    title: "Download",
-    body: "Download the Skyforge Windows build from this page — the official source for Skyforge.",
+    title: "Download the launcher",
+    body: "Download the Skyforge Launcher from this page — the official source for Skyforge. It is a small download.",
   },
   {
-    title: "Install or extract",
-    body: "Run the installer, or extract the downloaded archive to a folder of your choice (for example C:\\Games\\Skyforge).",
+    title: "Extract and run it",
+    body: "Extract the archive to a folder of your choice and run SkyforgeLauncher.exe. Windows SmartScreen may show “Windows protected your PC” for new independent games: choose More info → Run anyway.",
   },
   {
-    title: "Allow it to run",
-    body: "Windows SmartScreen may show “Windows protected your PC” for new independent games. If you downloaded Skyforge from this website, choose More info → Run anyway.",
+    title: "Install the game",
+    body: "Choose an install folder if you like, then press Install. The launcher downloads the latest version of Skyforge and checks it before installing.",
   },
   {
     title: "Play",
-    body: "Launch Skyforge. It starts fullscreen at 1920 × 1080; change display mode, resolution and frame rate in Settings → Display & sound.",
+    body: "Press Play. Next time, open the launcher: it tells you when an update is available and installs it for you.",
   },
 ];
 
 export const installNotes = [
-  "Your saves and settings are kept in %APPDATA%\\Godot\\app_userdata\\Skyforge, separate from the game files, so updating or reinstalling never removes them.",
+  "Your saves and settings are kept in %APPDATA%\\Skyforge, separate from the game files, so updates, repairs and reinstalls never remove them.",
+  "If an update ever causes a problem, the launcher can go back to the previous version.",
   "The game saves automatically every game day and when you close it.",
 ];
 
@@ -302,11 +318,15 @@ export const faqs = [
   },
   {
     q: "Is this Skyforge related to other games or products called Skyforge?",
-    a: "No. Skyforge by Glorified Panda is a 3D airline management game for Windows PC. It is not affiliated with any other game, product or company that uses the name Skyforge.",
+    a: "No. Skyforge by Glorified Panda is a 3D airline management and global aviation simulator for Windows PC. It is not affiliated with any other game, product or company that uses the name Skyforge.",
   },
   {
     q: "What kind of game is Skyforge?",
-    a: "A single-player airline management simulation: you build and run your own airline on a 3D globe, competing with AI airlines for passengers and cargo.",
+    a: "Skyforge is a single-player airline management and global aviation simulator: you build and run your own airline on a 3D globe, competing with AI airlines for passengers and cargo.",
+  },
+  {
+    q: "Is Skyforge a flight simulator?",
+    a: "No. Skyforge is an airline simulator — a management game. You don't fly the aircraft yourself; you run the airline: fleet, routes, schedules, fares, crews, maintenance and finances, while every flight operates in real time on the globe.",
   },
   {
     q: "Which platforms is Skyforge available on?",

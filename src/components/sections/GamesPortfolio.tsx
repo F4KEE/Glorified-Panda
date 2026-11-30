@@ -66,7 +66,7 @@ export function GamesPortfolio({ id, headingAs = "h2", title = "Our games", eyeb
             <TiltCard max={5} className="h-full">
               <div className="chamfer relative flex h-full min-h-[22rem] flex-col justify-between overflow-hidden bg-panel p-6 ring-1 ring-white/[0.08] ring-inset sm:p-8">
                 <div aria-hidden className="absolute inset-0 bg-grid opacity-60" />
-                <div aria-hidden className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-violet/25 blur-[90px]" />
+                <div aria-hidden className="absolute -top-20 -right-20 h-64 w-64 bg-[radial-gradient(closest-side,rgb(124_58_237/0.38),transparent)]" />
                 <div aria-hidden className="absolute inset-0 flex items-center justify-center">
                   <span className="font-display text-[9rem] leading-none font-bold text-white/[0.03] select-none">??</span>
                 </div>
