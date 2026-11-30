@@ -84,11 +84,57 @@ export const skyforge = {
     { value: "25", label: "Levels to a global empire" },
   ],
   /**
-   * Screenshots from the game. Add files to public/images/skyforge/screenshots/ and list them
-   * here ({ src, alt, width, height }). The gallery section only appears when this has entries.
+   * In-game screenshots. Sources live in assets/source/screenshots; run `npm run images` to
+   * build the WebP files. Add new entries here to show them on the Skyforge page.
    */
-  screenshots: [] as Array<{ src: string; alt: string; width: number; height: number }>,
+  screenshots: [
+    {
+      id: "globe-night",
+      title: "A living 3D globe",
+      caption: "Your network over the Americas at night, with city lights, airports and competitor routes.",
+      alt: "Skyforge gameplay: the 3D globe at night over North and South America, with glowing city lights, airports and airline routes",
+      width: 1593,
+      height: 889,
+    },
+    {
+      id: "airport-3d",
+      title: "Real airports in 3D",
+      caption: "Zoom from the globe into JFK, built from real-world layout data with runways, taxiways and terminals.",
+      alt: "Skyforge gameplay: a 3D night view of John F. Kennedy International Airport with lit runways, taxiways and terminals",
+      width: 1594,
+      height: 895,
+    },
+    {
+      id: "aircraft-market",
+      title: "Buy & lease aircraft",
+      caption: "Compare real aircraft types, plan the cabin seat by seat and preview the aircraft in 3D.",
+      alt: "Skyforge gameplay: the Fleet buy and lease screen showing an Embraer E190 in 3D with specifications and a cabin layout editor",
+      width: 1905,
+      height: 961,
+    },
+    {
+      id: "progression",
+      title: "25 levels of progression",
+      caption: "The unlock tree spirals from Private Airline to Global Aviation Empire, with optional paths.",
+      alt: "Skyforge gameplay: the progression tree with 25 levels spiralling out through six colour-coded stages",
+      width: 1898,
+      height: 961,
+    },
+    {
+      id: "insights",
+      title: "Insights & statistics",
+      caption: "Track passengers, seats filled, punctuality, satisfaction and reputation day by day.",
+      alt: "Skyforge gameplay: the Insights statistics panel with charts of passengers per day, seats filled, on-time departures, satisfaction and reputation",
+      width: 1902,
+      height: 954,
+    },
+  ] as Screenshot[],
 } as const;
+
+export type Screenshot = { id: string; title: string; caption: string; alt: string; width: number; height: number };
+
+/** Responsive sources for a screenshot built by scripts/prepare-images.mjs. */
+export const screenshotSrc = (id: string, width: 800 | 1600) => `/images/skyforge/screenshots/${id}-${width}.webp`;
 
 export type Feature = { icon: FeatureIcon; title: string; body: string };
 export type FeatureIcon =

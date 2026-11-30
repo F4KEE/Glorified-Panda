@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { features, isSkyforgeAvailable, progressionStages, skyforge } from "@/config/skyforge";
+import { features, isSkyforgeAvailable, progressionStages, screenshotSrc, skyforge } from "@/config/skyforge";
 import { breadcrumbSchema, graph, pageMetadata, skyforgeSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroBackdrop } from "@/components/effects/HeroBackdrop";
-import { NetworkGlobe } from "@/components/effects/NetworkGlobe";
 import { TiltCard } from "@/components/effects/TiltCard";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CtaLink } from "@/components/ui/CtaLink";
@@ -19,6 +18,7 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { heroDelay } from "@/lib/css";
 import { DownloadSection } from "@/components/skyforge/DownloadSection";
 import { Faq } from "@/components/skyforge/Faq";
+import { ScreenshotGallery } from "@/components/skyforge/ScreenshotGallery";
 
 export const metadata: Metadata = pageMetadata({
   title: skyforge.seo.title,
@@ -34,6 +34,9 @@ const crumbs = [
   { name: "Games", path: "/games" },
   { name: "Skyforge", path: skyforge.path },
 ];
+
+const progressionShot = skyforge.screenshots.find((s) => s.id === "progression")!;
+const gallery = skyforge.screenshots.filter((s) => s.id !== "progression");
 
 export default function SkyforgePage() {
   const glance = [
@@ -158,16 +161,49 @@ export default function SkyforgePage() {
               </Reveal>
             ))}
           </ul>
+
+          {/* Screenshots */}
+          <div id="screenshots" className="mt-24">
+            <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="eyebrow flex items-center gap-3">
+                  <span aria-hidden className="h-px w-8 bg-gradient-to-r from-transparent to-cyan" />
+                  Screenshots
+                </p>
+                <h3 className="mt-4 font-display text-3xl font-bold tracking-tight text-white uppercase sm:text-4xl">See Skyforge in action</h3>
+              </div>
+              <p className="text-sm text-dim">In-game captures · click to enlarge</p>
+            </Reveal>
+            <Reveal className="mt-10" delay={80}>
+              <ScreenshotGallery shots={gallery} />
+            </Reveal>
+          </div>
         </div>
       </section>
 
       {/* ── Progression ── */}
       <section aria-labelledby="progression-heading" className="relative overflow-hidden py-24 sm:py-32">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-          <Reveal from="left" className="relative order-2 aspect-square w-full max-w-[560px] justify-self-center lg:order-1">
-            <div aria-hidden className="absolute inset-[12%] rounded-full bg-electric/10 blur-[80px]" />
-            <NetworkGlobe />
-            <p className="absolute inset-x-0 bottom-0 text-center font-display text-[0.6rem] tracking-[0.3em] text-dim uppercase">Illustration</p>
+          <Reveal from="left" className="relative order-2 lg:order-1">
+            <div aria-hidden className="absolute -inset-6 rounded-full bg-violet/15 blur-[80px]" />
+            <figure className="relative">
+              <div className="neon-panel hud-corners chamfer overflow-hidden">
+                {/* Pre-optimised responsive WebP (scripts/prepare-images.mjs) */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={screenshotSrc(progressionShot.id, 1600)}
+                  srcSet={`${screenshotSrc(progressionShot.id, 800)} 800w, ${screenshotSrc(progressionShot.id, 1600)} 1600w`}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  alt={progressionShot.alt}
+                  width={progressionShot.width}
+                  height={progressionShot.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full"
+                />
+              </div>
+              <figcaption className="mt-4 text-sm text-dim">{progressionShot.caption}</figcaption>
+            </figure>
           </Reveal>
           <div className="order-1 lg:order-2">
             <SectionHeading
@@ -200,33 +236,6 @@ export default function SkyforgePage() {
           </div>
         </div>
       </section>
-
-      {/* ── Screenshots (only when real screenshots are configured) ── */}
-      {skyforge.screenshots.length > 0 && (
-        <section id="screenshots" aria-labelledby="screenshots-heading" className="relative py-24 sm:py-32">
-          <div className="container-x">
-            <SectionHeading id="screenshots-heading" eyebrow="Screenshots" title="See Skyforge in action" />
-            <ul className="mt-12 grid gap-5 sm:grid-cols-2">
-              {skyforge.screenshots.map((s, i) => (
-                <Reveal as="li" key={s.src} delay={(i % 2) * 90}>
-                  <a href={s.src} className="group neon-panel chamfer block overflow-hidden" target="_blank" rel="noopener">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={s.src}
-                      alt={s.alt}
-                      width={s.width}
-                      height={s.height}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </a>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
 
       <DownloadSection />
       <Faq />

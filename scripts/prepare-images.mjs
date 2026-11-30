@@ -5,14 +5,14 @@
  *
  * - The Glorified Panda logo is used as-is: only its plain black background is made
  *   transparent (flood-filled from the edges), so it sits on any dark surface.
- * - The Skyforge key art is resized into responsive WebP sizes.
+ * - The Skyforge key art and in-game screenshots are resized into responsive WebP sizes.
  * - The Skyforge logo (app icon) gets its black surround removed and is resized.
  * - Open Graph share images, the transparent PNG tab icon and the Organization logo are generated.
  *
  * Outputs are committed, so this only needs to run again when the source art changes.
  */
 import sharp from "sharp";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -154,6 +154,20 @@ async function main() {
     await sharp(KEY_ART).resize({ width }).webp({ quality: 82 }).toFile(out(`public/images/skyforge/skyforge-key-art-${width}.webp`));
   }
   await sharp(KEY_ART).resize({ width: 1376 }).jpeg({ quality: 84, mozjpeg: true }).toFile(out("public/images/skyforge/skyforge-key-art.jpg"));
+
+  // ---- Skyforge screenshots ---------------------------------------------------
+  // Sources in assets/source/screenshots are in-game captures. Real-world airline logos from
+  // test saves are blurred in the sources before they are added here.
+  await ensure("public/images/skyforge/screenshots");
+  for (const file of (await readdir(src("screenshots"))).filter((f) => f.endsWith(".png"))) {
+    const name = file.replace(/\.png$/, "");
+    for (const width of [800, 1600]) {
+      await sharp(src(`screenshots/${file}`))
+        .resize({ width, withoutEnlargement: true })
+        .webp({ quality: 84 })
+        .toFile(out(`public/images/skyforge/screenshots/${name}-${width}.webp`));
+    }
+  }
 
   // ---- Open Graph images (1200x630) ------------------------------------------
   const glow = (w, h) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
