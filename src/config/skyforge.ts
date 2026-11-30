@@ -1,0 +1,273 @@
+/**
+ * Everything the website says about Skyforge lives here.
+ *
+ * Content is taken from the game project itself (README, project.godot and git history of
+ * the Skyforge Godot project), not invented. Update it when the game changes.
+ *
+ * ── RELEASE / DOWNLOAD ───────────────────────────────────────────────────────────────
+ * Set NEXT_PUBLIC_SKYFORGE_DOWNLOAD_URL (hosting dashboard or .env.local) to the real
+ * HTTPS link of the published Windows build. Until it is set, every download button on
+ * the site shows a clear "Coming Soon" state instead of a link.
+ * You can also edit the `release` defaults below instead of using environment variables.
+ */
+
+const env = (value: string | undefined): string | null => {
+  const v = value?.trim();
+  return v ? v : null;
+};
+
+const downloadUrl = env(process.env.NEXT_PUBLIC_SKYFORGE_DOWNLOAD_URL);
+
+export const release = {
+  /** Direct link to the installer/archive. Must be https:// to be treated as published. */
+  downloadUrl: downloadUrl && /^https:\/\//i.test(downloadUrl) ? downloadUrl : null,
+  /** Version of the published build, e.g. "1.0.0". null = not announced. */
+  version: env(process.env.NEXT_PUBLIC_SKYFORGE_VERSION) ?? null,
+  /** Human readable download size, e.g. "420 MB". null = not announced. */
+  downloadSize: env(process.env.NEXT_PUBLIC_SKYFORGE_DOWNLOAD_SIZE) ?? null,
+  /** ISO date (YYYY-MM-DD) of the public release. null = not announced. */
+  releaseDate: env(process.env.NEXT_PUBLIC_SKYFORGE_RELEASE_DATE) ?? null,
+  /** Optional SHA-256 checksum of the download, shown so players can verify the file. */
+  sha256: null as string | null,
+};
+
+export const isSkyforgeAvailable = release.downloadUrl !== null;
+
+export const skyforge = {
+  name: "Skyforge",
+  slug: "skyforge",
+  path: "/games/skyforge",
+  developer: "Glorified Panda",
+  publisher: "Glorified Panda",
+  platform: "Windows PC",
+  genre: "Airline management simulation",
+  categories: ["Simulation", "Management", "Tycoon", "Strategy"],
+  playMode: "Single-player",
+  engine: "Godot Engine 4",
+  seo: {
+    title: "Skyforge – Official PC Game | Glorified Panda",
+    description:
+      "Discover Skyforge, an independent PC game developed and published by Glorified Panda. Explore the game and download it for Windows.",
+    ogImage: "/og/skyforge.jpg",
+  },
+  tagline: "Forge an airline. Rule the skies.",
+  shortDescription:
+    "A realistic 3D airline management game for Windows PC. Found your airline, open routes between thousands of real airports and grow from a domestic startup into a global aviation empire.",
+  longDescription: [
+    "Skyforge is a realistic 3D airline management game for Windows PC, developed and published by Glorified Panda. You found your own airline, choose a home base, buy and lease real aircraft types, open routes, set fares and schedules, and watch every flight take off, cross a living 3D globe and land on time — or not.",
+    "Behind the globe runs a deep simulation: passengers choose between airlines by fare, frequency and reputation; crews have duty limits; aircraft age and need maintenance checks; delays ripple through tight schedules. Rival airlines play by exactly the same rules, so every route you open is a real fight for market share.",
+    "Start as a small domestic carrier and climb 25 levels to become a global aviation empire, with hubs, connecting flights, cargo, alliances, codeshares, loyalty programmes, your own terminals, the stock market and subsidiary airlines.",
+  ],
+  /** The Skyforge game logo (app icon): a glowing globe circled by an airliner. */
+  logo: {
+    alt: "Skyforge logo: a glowing blue globe circled by an airliner",
+    png: "/images/skyforge/skyforge-logo.png",
+    webp128: "/images/skyforge/skyforge-logo-128.webp",
+    webp256: "/images/skyforge/skyforge-logo-256.webp",
+    webp512: "/images/skyforge/skyforge-logo-512.webp",
+  },
+  keyArt: {
+    alt: "Skyforge key art: the Skyforge title over a glowing 3D Earth with flight routes, and an airliner climbing through the clouds",
+    width: 1376,
+    height: 768,
+    sources: [
+      { src: "/images/skyforge/skyforge-key-art-640.webp", width: 640 },
+      { src: "/images/skyforge/skyforge-key-art-1024.webp", width: 1024 },
+      { src: "/images/skyforge/skyforge-key-art-1376.webp", width: 1376 },
+    ],
+    fallback: "/images/skyforge/skyforge-key-art.jpg",
+  },
+  stats: [
+    { value: "3,200+", label: "Real airports" },
+    { value: "1,000+", label: "Airports with real 3D layouts" },
+    { value: "32", label: "Real aircraft types" },
+    { value: "25", label: "Levels to a global empire" },
+  ],
+  /**
+   * Screenshots from the game. Add files to public/images/skyforge/screenshots/ and list them
+   * here ({ src, alt, width, height }). The gallery section only appears when this has entries.
+   */
+  screenshots: [] as Array<{ src: string; alt: string; width: number; height: number }>,
+} as const;
+
+export type Feature = { icon: FeatureIcon; title: string; body: string };
+export type FeatureIcon =
+  | "globe"
+  | "plane"
+  | "building"
+  | "trophy"
+  | "users"
+  | "wrench"
+  | "chart"
+  | "sparkles"
+  | "compass"
+  | "music";
+
+export const features: Feature[] = [
+  {
+    icon: "globe",
+    title: "A living 3D globe",
+    body: "Run your airline on a real Earth with day and night, clouds and city lights, plus Satellite, Political, Physical and Topographic map styles. Flights follow realistic curved paths between more than 3,200 real airports.",
+  },
+  {
+    icon: "building",
+    title: "Fly down into real airports",
+    body: "Zoom from orbit straight into a 3D airport. More than 1,000 airports are built from real-world layouts, with taxiways, stands and jet bridges, and your aircraft taxi, take off and land on their real runways.",
+  },
+  {
+    icon: "plane",
+    title: "32 real aircraft types",
+    body: "From regional turboprops to super-jumbos and freighters, each built from its real dimensions. Configure Economy, Business and First cabins, and paint every aircraft in your own livery — or upload your own airline logo.",
+  },
+  {
+    icon: "trophy",
+    title: "Rivals who play fair",
+    body: "33 AI airlines modelled on real-world carriers from every continent fly from their real hubs, follow the same rules and compete for the same passengers on fare, frequency and reputation.",
+  },
+  {
+    icon: "users",
+    title: "Crews, delays and passengers",
+    body: "Pilots with type ratings and duty limits, cabin crew and ground teams. Delays, cancellations and missed connections. Passengers rate every flight on value, comfort, punctuality and service.",
+  },
+  {
+    icon: "wrench",
+    title: "Maintenance that matters",
+    body: "Aircraft age by the hour and the landing. Plan routine, A, C and major checks, repair or replace worn parts, and manage hangar capacity — or face technical faults and grounded fleets.",
+  },
+  {
+    icon: "chart",
+    title: "Run a real business",
+    body: "Choose Budget or Full-service, set fares per class, design catering menus, build your brand, and read a full profit and loss statement — down to every aircraft's own profit and live dollars per second.",
+  },
+  {
+    icon: "compass",
+    title: "From startup to empire",
+    body: "Climb 25 levels through six stages: hubs, connecting flights, cargo, alliances and codeshares, loyalty programmes, your own terminals, the stock market and subsidiary airlines.",
+  },
+];
+
+/** Progression stages, from the game's own progression table. */
+export const progressionStages = [
+  { code: "A", name: "Domestic startup", levels: "Levels 1–4", body: "Domestic routes, regional turboprops and jets." },
+  { code: "B", name: "Regional growth", levels: "Levels 5–7", body: "Longer ranges, narrow-body jets and bigger fleets." },
+  { code: "C", name: "International airline", levels: "Levels 8–14", body: "Neighbouring countries, then every continent and wide-bodies." },
+  { code: "D", name: "Domestic cargo", levels: "Levels 15–16", body: "Freighters and cargo routes at home." },
+  { code: "E", name: "International cargo", levels: "Level 17", body: "Cargo abroad once your freight operation is proven." },
+  { code: "F", name: "Global airline", levels: "Levels 18–25", body: "Unlimited range and the path to a global aviation empire." },
+];
+
+/** System requirements. Only measured values are filled in; the rest is shown as "To be confirmed". */
+export const systemRequirements = {
+  minimum: {
+    os: "Windows 10 or 11 (64-bit)",
+    processor: null as string | null,
+    memory: null as string | null,
+    graphics: "DirectX 12 compatible graphics card",
+    storage: null as string | null,
+  },
+  recommended: {
+    os: "Windows 10 or 11 (64-bit)",
+    processor: "Intel Core i5-11260H or equivalent",
+    memory: "16 GB RAM",
+    graphics: "NVIDIA GeForce RTX 3050 (Laptop) or equivalent",
+    storage: null as string | null,
+  },
+  note: "Recommended specification is the hardware Skyforge is tested on: a steady 60 fps at 1920 × 1080 with the default frame-rate cap and v-sync. Minimum requirements and storage size will be confirmed with the release build.",
+};
+
+export const installSteps = [
+  {
+    title: "Download",
+    body: "Download the Skyforge Windows build from this page — the official source for Skyforge.",
+  },
+  {
+    title: "Install or extract",
+    body: "Run the installer, or extract the downloaded archive to a folder of your choice (for example C:\\Games\\Skyforge).",
+  },
+  {
+    title: "Allow it to run",
+    body: "Windows SmartScreen may show “Windows protected your PC” for new independent games. If you downloaded Skyforge from this website, choose More info → Run anyway.",
+  },
+  {
+    title: "Play",
+    body: "Launch Skyforge. It starts fullscreen at 1920 × 1080; change display mode, resolution and frame rate in Settings → Display & sound.",
+  },
+];
+
+export const installNotes = [
+  "Your saves and settings are kept in %APPDATA%\\Godot\\app_userdata\\Skyforge, separate from the game files, so updating or reinstalling never removes them.",
+  "The game saves automatically every game day and when you close it.",
+];
+
+/**
+ * Development log, taken from the game's version history.
+ * When builds are published, add release notes here (newest first).
+ */
+export const changelog: Array<{ date: string; title: string; tag: "release" | "development"; items: string[] }> = [
+  {
+    date: "2026-11-30",
+    title: "Skyforge takes shape",
+    tag: "development",
+    items: [
+      "The game is named Skyforge, with a new startup introduction and loading screen.",
+      "Interactive new-player tutorial and three difficulty modes.",
+      "Progression: 25 levels, daily XP, unlock tree, cargo and the stock market.",
+      "Hubs, alliances and codeshares, loyalty programmes, dedicated terminals and subsidiary airlines.",
+      "33 competitor airlines from every continent and a Super large aircraft class.",
+      "Original synthesised soundtrack and sound effects; full display settings.",
+    ],
+  },
+  {
+    date: "2026-11-29",
+    title: "Running a real airline",
+    tag: "development",
+    items: [
+      "Aircraft ageing, maintenance checks, components, technical faults and hangar capacity.",
+      "Budget and Full-service business models, catering menus and rewards.",
+      "Custom airline logos on the dashboard and on 3D tails.",
+    ],
+  },
+  {
+    date: "2026-11-27",
+    title: "Passengers, crews and connections",
+    tag: "development",
+    items: [
+      "Delays, punctuality, cancellations, passenger satisfaction and brand reputation.",
+      "Connecting flights through hubs, pilots, crews and staff teams.",
+      "Real layouts for 1,092 airports from OpenStreetMap data.",
+    ],
+  },
+  {
+    date: "2026-11-26",
+    title: "Foundations",
+    tag: "development",
+    items: [
+      "3D Earth globe with real airports, routes, fleets, schedules and live flight operations.",
+      "AI competitor airlines, a shared passenger market and rankings.",
+      "3D airports, generated aircraft, taxi, take-off and landing, liveries and cabin classes.",
+    ],
+  },
+];
+
+export const faqs = [
+  {
+    q: "Who makes Skyforge?",
+    a: "Skyforge is developed and published by Glorified Panda, an independent game development studio.",
+  },
+  {
+    q: "Is this Skyforge related to other games or products called Skyforge?",
+    a: "No. Skyforge by Glorified Panda is a 3D airline management game for Windows PC. It is not affiliated with any other game, product or company that uses the name Skyforge.",
+  },
+  {
+    q: "What kind of game is Skyforge?",
+    a: "A single-player airline management simulation: you build and run your own airline on a 3D globe, competing with AI airlines for passengers and cargo.",
+  },
+  {
+    q: "Which platforms is Skyforge available on?",
+    a: "Skyforge is made for Windows PC (Windows 10 and 11, 64-bit).",
+  },
+  {
+    q: "Where can I download Skyforge?",
+    a: "Only from this official page. Builds published by Glorified Panda are linked in the Download section above.",
+  },
+];
